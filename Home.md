@@ -7,3 +7,5 @@
 4. 推送中心要有黑白名单功能，能防御恶意连接，能防御DDOS攻击。
 5. 推送中心要高可用，支持高并发连接。
  
+## SocketIO抽象模型
+![](https://tva1.sinaimg.cn/large/006y8mN6gy1g6u7he5uhbj30zd0rkq41.jpg)
