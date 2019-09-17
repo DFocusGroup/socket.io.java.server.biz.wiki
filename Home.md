@@ -15,7 +15,7 @@
 
 
 ## 客户端使用
-客户端传入`projectId`，`token`获得SocketOpts对象，通过该对象你可以实现订阅灵活的主题，监听event。
+客户端传入`projectId`，`token`获得SocketOpts对象，通过该对象你可以灵活订阅主题，监听event。
 ``` java
 SocketOpts opts = new SocketOpts("http://mock.dfocus.com", "your projectId", "your token");
 SocketIOFactory factory = new SocketIOFactory(opts);
