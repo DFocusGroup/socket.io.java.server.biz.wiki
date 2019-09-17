@@ -8,5 +8,80 @@
 5. 推送中心要高可用，支持高并发连接。
 
 
-## 
+## 调用流程
+客户端-推送中心-服务端调用关系如下
+![](./liu.jpg)
+
+
+
+## 客户端使用
+客户端传入`projectId`，`token`获得SocketOpts对象，通过该对象你可以实现订阅灵活的主题，监听event。
+``` java
+SocketOpts opts = new SocketOpts("http://mock.dfocus.com", "your projectId", "your token");
+SocketIOFactory factory = new SocketIOFactory(opts);
+SocketIoClientBiz biz = new SocketIoClientBiz(factory);
+
+biz.connect(new Finish() {
+    @Override
+    public void onFinished(String msg) {
+        if ("".equals(msg)) {
+            System.out.println("Connection established");
+        } else {
+            System.out.println("Failed to connect to server: " + msg);
+        }
+
+    }
+});
+
+biz.subscribe("your topic", "your event", new EventCallback() {
+    @Override
+    public void onFire(final EventMessage message) {
+        @Override
+        public void run() {
+            System.out.println("Message from server: " + message.getPayload());
+        }
+    }
+});
+
+biz.onStateChange(new StateChangeCallback() {
+    @Override
+    public void onChange(final ClientState s) {
+        System.out.println("State Changed: " + s);
+    }
+});
+```
+
+## 服务端使用
+服务端构造如下对象，传入MQ，或者调用推送中心接口（单体下）即可完成消息推送。
+``` java
+public class WsMessage {
+
+	/**
+	 * 项目ID
+	 */
+	@ApiModelProperty(value = "项目ID", example = "/fm")
+	private String projectId;
+
+	/**
+	 * 订阅主题
+	 */
+	@ApiModelProperty(value = "订阅主题", example = "group_1")
+	private String topic;
+
+	/**
+	 * 订阅事件
+	 */
+	@ApiModelProperty(value = "订阅事件", example = "event_1")
+	private String event;
+
+	/**
+	 * 内容 <br>
+	 * 和客户端约定好的json数据
+	 */
+	@ApiModelProperty(value = "内容", example = "{\"content\":\"解析我,做你想做的事情\"}")
+	private String payload;
+
+}
+```
+
 
